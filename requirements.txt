@@ -5,3 +5,6 @@ trl
 sentence-transformers
 datasets
 unsloth
+pydantic
+faiss-cpu
+sentence-transformers
