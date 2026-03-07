@@ -14,12 +14,18 @@ def main():
     print(f"Loading LLM from {model_name}...")
     
     try:
-        model, tokenizer = FastLanguageModel.from_pretrained(
-            model_name = model_name,
+        model, _ = FastLanguageModel.from_pretrained(
+            model_name = "unsloth/Qwen2.5-14B-Instruct-bnb-4bit",
             max_seq_length = max_seq_length,
             dtype = dtype,
             load_in_4bit = load_in_4bit,
         )
+        from transformers import AutoTokenizer
+        from peft import PeftModel
+        
+        tokenizer = AutoTokenizer.from_pretrained("../data/lora_model")
+        model.resize_token_embeddings(len(tokenizer))
+        model = PeftModel.from_pretrained(model, "../data/lora_model")
         FastLanguageModel.for_inference(model)
     except Exception as e:
         print(f"Error loading LLM: {e}")
