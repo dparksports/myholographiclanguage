@@ -1,10 +1,29 @@
+# Python
 venv/
 __pycache__/
 *.pyc
+*.pyo
+.env
+
+# Model weights & checkpoints
 outputs/
 *.pt
 *.bin
 *.safetensors
-.ipynb_checkpoints/
-wandb/
+*.gguf
+
+# Unsloth / training caches
+_unsloth_temporary_saved_buffers/
 unsloth_compiled_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Experiment tracking
+wandb/
+
+# Data
+data/
+
+# HuggingFace cache
+.cache/
